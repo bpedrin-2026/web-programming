@@ -26,42 +26,48 @@
 		  Why is an IF statement known as a <b>control structure</b>?
 		</p>
 		<div class="answer">
-		  Replace this text with answer/solution to the above problem
+		  Because it directly controls the flow of a program and what blocks of code gets executed.
 		</div> 
 		<h4>Question 2</h4>
 		<p class="question">
 		  There are other control structures in JavaScript that we'll be learning about soon. Use your google skills to look up the other control structures in JavaScript and list them below.
 		</p>
 		<div class="answer">
-		  Replace this text with answer/solution to the above problem
+		  <ul>
+            <li>Condition statements</li>
+            <li>Loop statements</li>
+            <li>Jump Statements</li>
+            <li>Exception Handling</li>
+          </ul>
 		</div>      
 		<h4>Question 3</h4>
 		<p class="question">
 		  What is a <b>boolean expression</b>?
 		</p>
 		<div class="answer">
-		  Replace this text with answer/solution to the above problem
+		  It is an expression that evaluates to true or false
 		</div>
 		<h4>Question 4</h4>
 		<p class="question">
 		  What is the 'equality operator', and what is it used for? How is it different from the assignment operator?
 		</p>
 		<div class="answer">
-		  Replace this text with answer/solution to the above problem
+		  The equality operator is a double equal sign (==)and is used to evaluate if two things are the same. 
+          The assignment operator is a single quote, and is used to assign value to a variable.
 		</div>
 		<h4>Question 5</h4>
 		<p class="question">
 		  Why is it important to properly indent your code when writing IF statements?
 		</p>
 		<div class="answer">
-		  Replace this text with answer/solution to the above problem
+		  To better read the code, but also to show nesting.
 		</div>
 		<h4>Question 6</h4>
 		<p class="question">
 		  What is a code block in JavaScript?
 		</p>
 		<div class="answer">
-		  Replace this text with answer/solution to the above problem
+		  A code block is the code that is found within a set of curly brackets.
 		</div>
 		
 		<h1>Coding Problems</h1>
@@ -85,21 +91,28 @@ console.log("PROBLEM 1");
 // If this is true, then assign a value of true to the willPass variable.
 // If this is not true, then assign a value of false to willPass.
 // Then log the value of willPass.
+const averageGrade = 71.2;
+let willPass;
 
- 
+if(averageGrade>70){
+    willPass = true;
+}else{
+    willPass = False;
+}
+console.log(willPass);
 
 //Problem 2
 console.log("PROBLEM 2");
 // First, remove the comment for the this line of code (below):
-//const userInput = parseInt(prompt("Enter a whole number:"));
+const userInput = parseInt(prompt("Enter a whole number:"));
 
 // Note that the above code prompts the user to enter a number, and then it converts the data type of the input.
 // (Remember that all user input in JavaScript default to being a string).
 // Write an IF statement that checks to see if userInput is greater than 50.
 // If userInput is greater than 50 the IF statement should run code that logs: 'More than 50!'
-
-
-
+if(userInput>50){
+    console.log("More than 50!")
+}
 
 
 //Problem 3
@@ -109,7 +122,11 @@ console.log("PROBLEM 3");
 // If the condition is true, then log 'Equal to or more than 75!'.
 // If the condition is false, then log: 'Less than 75!'
 
-
+if(userInput>=75){
+    console.log("Equal to or more than 75!");
+}else{
+    console.log("Less than 75!");
+}
 
 
 
@@ -122,6 +139,17 @@ console.log("PROBLEM 4");
 // If userInput is less than or equal to 99, then log: "Almost a big number"
 // If userInput is greater than 99, then log: "Triple digits!"
 
+if(userInput<0){
+    console.log("In the hole!");
+}else if(userInput==0){
+    console.log("That's nothing!");
+}else if(userInput<10){
+    console.log("Not yet a double digit!");
+}else if(userInput<=99){
+    console.log("Almost a big number!")
+}else{
+    console.log("Triple digits!")
+}
 
 // Problem 5
 console.log("PROBLEM 5");
@@ -129,6 +157,21 @@ console.log("PROBLEM 5");
 // Then convert the temperature to fahrenheit.
 // If the fahrenheit temperature is less than or equal to 60 then log "Stay indoors!"
 // Otherwise, log "Go outside!"
+
+function convertToFahrenheit(tempCelsius){
+  const tempFahrenheit = tempCelsius * 9/5 + 32;
+  return tempFahrenheit;
+}
+
+const tempChange = prompt("Enter a temperature (in celsius):");
+const newTemp = convertToFahrenheit(tempChange);
+
+if(newTemp<=60){
+    console.log("Stay Indoors!");
+}else{
+    console.log("Go Outside!");
+}
+
 
 </script>
 	</main>
