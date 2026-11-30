@@ -1,5 +1,46 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Vast+Shadow&display=swap');
+
+#menu-button{
+    display: none;
+}
+
+@media all and (max-width: 800px){
+    header{
+        height: 44px;
+    }
+    #content{
+        display: block;
+    }
+    main, aside{
+        width: 100%;
+    }
+    #menu-button{
+        display: block;
+        position:absolute;
+        top: 0;
+        right: 0;
+        height: 44px;
+        text-align: center;
+        line-height: 44px;
+        color: midnightblue;
+        cursor: pointer;
+    }
+    nav{
+        height: auto;
+        display: none;
+    }
+    nav li{
+        display: block;
+    }
+    nav.open{
+        display: block;
+    }
+}
+
 body {
-    font-family: 'Times New Roman', Times, serif;
+    font-family: 'Times New Roman';
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -12,7 +53,9 @@ header {
 }
 
 header h1 {
-    font-size: 3em;
+    font-family: "Vast Shadow";
+    font-size: 2.8em;
+    font-weight: 100;
     color: midnightblue;
 }
 
@@ -69,3 +112,4 @@ h1 {
 p {
     margin-bottom: 12px;
 }
+
