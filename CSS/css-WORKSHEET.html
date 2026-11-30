@@ -5,6 +5,7 @@
 		<meta name="robots" content="noindex, nofollow" />
 		<style>
 
+            @import url('https://fonts.googleapis.com/css2?family=Playwrite+AU+SA+Guides&display=swap');
 			/*
 			MAKE SURE TO REFRESH THE PAGE AFTER EACH STEP, TO TEST YOUR WORK
 			*/
@@ -17,7 +18,10 @@
 			the color property 'cascades' down to elements/tags that are
 			nested inside the body tag.
 			*/
-			
+			body{
+                color: green;
+                font-family: "Playwrite AU SA Guides", cursive;
+            }
 			
 			/*
 			STEP 2
@@ -25,7 +29,9 @@
 			Set the 'color' to 'orange'.
 			Note that this rule overrides the rule from step 1 for P tags.
 			*/
-			
+			p{
+                color: orange;
+            }
 
 			/*
 			STEP 3
@@ -34,8 +40,10 @@
 			Note that #333333 is a hexidecimal value for a color 
 			(it should be a very dark gray). We'll learn more about hex colors soon!
 			*/
-			
-
+			h3{
+                color: #333333;
+                font-family: verdana;
+            }
 
 
 			/*
@@ -49,8 +57,9 @@
 			override the the color from the previous step.
 			*/
 			
-
-
+            h3.special{
+                color: red;
+            }
 
 
 			/*
@@ -63,7 +72,12 @@
 			(things may look a little strange now).
 			*/
 			
-
+            #main-nav{
+                background-color: midnightblue;
+                height: 30px;
+                margin: 0px;
+                padding: 0px;
+            }
 
 
 			/*
@@ -74,7 +88,10 @@
 			Set the 'list-style' to 'none' (this will remove the 'bullet' next to each LI tag)
 			*/
 			
-
+            #main-nav li{
+                display: inline;
+                list-style: none;
+            }
 
 
 			/*
@@ -96,8 +113,15 @@
 
 				Set the 'padding' to '0px 20px'
 			*/
-			
 
+			#main-nav a{
+                display: inline-block;
+                height: 30px;
+                line-height: 30px;
+                color: white;
+                text-decoration: none;
+                padding: 0px 20px;
+            }
 
 
 			/*
@@ -108,7 +132,12 @@
 			Set the 'background-color' to 'orange'.
 			*/
 			
-
+            #main-nav a:hover{
+                background-color: orange;
+                transform: scale(1.5);
+                -webkit-transition: all 0.7s ease;
+                transition: all 0.7s ease;
+            }
 
 
 			/*
@@ -119,6 +148,7 @@
 				transition: all 0.7s ease;
 			*/
 
+            
 		</style>
 	</head>
 	<body>
