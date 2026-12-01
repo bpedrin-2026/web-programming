@@ -26,7 +26,16 @@
             // If the user wins, console log "Human wins"
             // If neither wins, console log "Tie"
             // DO NOT USE 1, 2, and 3 in your code, instead use the ROCK, PAPER, and SCISSORS constants
-        
+
+            if(computerChoice === humanChoice){
+                console.log("That's a Tie!")
+            }else if((computerChoice === ROCK && humanChoice === PAPER)||
+                        (computerChoice === PAPER && humanChoice === SCISSORS)||
+                        (computerChoice === SCISSORS && humanChoice === ROCK)){
+                console.log("Human Wins!")
+            }else{
+                console.log("Computer Wins!");
+            }
         
         </script>
     </head>

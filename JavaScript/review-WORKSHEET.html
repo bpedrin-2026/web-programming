@@ -35,7 +35,7 @@
             <pre><code class="language-js">let grade = calculateLetterGrade(96);
 submitFinalGrade(grade);</code></pre>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                The "calculateLetterGrade" function will return a value, and the variable "grade" will hold that value.
             </div>
 
             <b>Question 2</b>
@@ -43,7 +43,8 @@ submitFinalGrade(grade);</code></pre>
                 Explain the difference between a <b>local variable</b> and a <b>global variable</b>.
             </p>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                A local variables can only be used inside of the function it is established in, 
+                and global variables can be used anywhere in the script.
             </div>
 
             <b>Question 3</b>
@@ -60,7 +61,21 @@ function calculateTaxes(wages){
 	return totalTaxes;
 }</code></pre>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                <ol>
+                    <li>Global
+                        <ul>
+                            <li>stateTaxRate</li>
+                            <li>federalTaxRate</li>
+                        </ul>
+                    </li>
+                    <li>Local
+                        <ul>
+                            <li>totalStateTaxes</li>
+                            <li>totalFederalTaxes</li>
+                            <li>totalTaxes</li>
+                        </ul>
+                    </li>
+                </ol>
             </div>
 
             <b>Question 4</b>
@@ -75,7 +90,7 @@ function calculateTaxes(wages){
 alert("The sum is " + sum);
 addTwoNumbers(3,7);</code></pre>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                You are trying to use a local variable (sum) outside of its scope.
             </div>
 
             <b>Question 5</b>
@@ -83,7 +98,7 @@ addTwoNumbers(3,7);</code></pre>
                 True or false - All user input defaults to being a string, even if the user enters a number.
             </p>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                True
             </div>
 
             <b>Question 6</b>
@@ -91,7 +106,7 @@ addTwoNumbers(3,7);</code></pre>
                 What function would you use to convert a string to an integer number?
             </p>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                    parseInt()
             </div>
 
             <b>Question 7</b>
@@ -99,7 +114,7 @@ addTwoNumbers(3,7);</code></pre>
                 What function would you use to convert a string to a number that has a decimal in it (a 'float')?
             </p>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                parseFloat()
             </div>
 
             <b>Question 8</b>
@@ -111,7 +126,7 @@ if(firstName = "Bob"){
 	alert("Hello Bob! That's a common first name!");
 }</code></pre>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                You are giving your variable the value of "Bob" instead of comparing (==) the value.
             </div>
             <b>Question 9</b>
             <p class="question">
@@ -124,7 +139,7 @@ x++;
 x *= 2;
 console.log(x);</code></pre>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                20
             </div>
 
             <b>Question 10</b>
@@ -132,7 +147,7 @@ console.log(x);</code></pre>
                 Explain the difference between <b>stepping over</b> and <b>stepping into</b> a line of code when using the debugger.
             </p>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                Stepping over is when you allow the line to run, and stepping into is actually entering the line and running it piece by piece.
             </div>
             <h1>Coding Problems</h1>
             <h3>Coding Problems - See the 'script' tag at the bottom of the page. You will have to write some JavaScript code in it.</h3>
@@ -155,7 +170,12 @@ const daysPerYear = 365;
 // After you declare the function, then invoke it like so:
 // 		console.log(convertToDays(7));
 //		(you should see 2555 in the console)
+function convertToDays(numberOfYears){
+    const totaldays = numberOfYears * daysPerYear;
+    return totaldays;
+}
 
+console.log(convertToDays(7));
 
 
 console.log("Problem 2");
@@ -165,6 +185,18 @@ console.log("Problem 2");
 //  If the user does not like wine, then log "I recommend our tap beer"
 // If the user is under 21 then log "I recommend the chocolate milk".
 
+let input = prompt("Enter your age:");
+
+if(input >= 21){
+    input = prompt("Do you like wine (y/n)?")
+        if(input == "y"){
+            console.log("I recommend our cabernet.")
+        }else{
+            console.log("I recommend the tap beer.")
+        }
+}else{
+    console.log("I recommend the chocolate milk.");
+}
 
 
 
