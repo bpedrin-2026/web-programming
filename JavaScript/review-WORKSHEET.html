@@ -199,8 +199,6 @@ if(input >= 21){
 }
 
 
-
-
 console.log("Problem 3");
 // Write a function named isEven that determines if a given number is odd or even.
 // The function should take a parameter that represents a number.
@@ -239,8 +237,17 @@ console.log("Problem 4");
 // 		console.log(calculateGrossEarnings(10,41));
 // 		(you should see 415 in the console)
 
+function calculateGrossEarnings(hourlyRate, hoursWorked){
+    if(hoursWorked <= 40){
+        const paycheck = hoursWorked * hourlyRate;
+        return paycheck;
+    }else{
+        const overtime = ((hoursWorked - 40)*(hourlyRate * 1.5))+(40 * hourlyRate);
+        return overtime;
+    }
+}
 
-
+console.log(calculateGrossEarnings(10,41));
 
 
 console.log("Problem 5");
