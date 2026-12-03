@@ -269,7 +269,15 @@ const medicareRate = 0.02;
 
 // When you are done writing the function, invoke/call it like so: console.log(calculateTotalDeductions(1500));
 // (you should see 420 in the console)
-
+function calculateTotalDeductions(earnings){
+    const totalDeductions = (earnings * federalTaxRate)+
+                            (earnings * stateTaxRate)+
+                            (earnings * socialSecurityRate)+
+                            (earnings * medicareRate);
+    return totalDeductions;
+}
+let input2 = parseInt(prompt("Enter your gross earnings for a pay period:"));
+console.log(calculateTotalDeductions(input2));
 
 
 console.log("Problem 6");
@@ -282,6 +290,28 @@ console.log("Problem 6");
 // that says "You lose!" and the game should end. For example, if the user does not
 // answer the first question correctly, then they should not be asked another question,
 // they should just see an alert that says 'You lose!'
+
+let input3 = parseFloat(prompt("What are the first 4 characters of PI?"));
+if(input3 !== 3.14){
+    alert("You Lose!");
+    console.log("You Lose!")
+}else{
+    input3 = parseInt(prompt("How many stars are on the American flag?"));
+    if(input3 !== 50){
+        alert("You Lose!");
+        console.log("You Lose!")
+    }else{
+        input3 = prompt("What is the name of the process used to create computer chips?");
+        if(input3 != "photolithography"){
+            alert("You Lose!");
+            console.log("You Lose!")
+        }else{
+            alert("You Win!");
+            console.log("You Win!")
+        }
+    }
+    
+}
 
 
 
