@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Objects & Methods</title>
+        <script>
+
+            const cat = {
+                name: "Gerald",
+                age: 18,
+                vaccinated: true,
+                meow: function(){
+                    alert("Meow " + this.name);
+                }
+            };
+
+            console.log(cat);
+            console.log(cat.name);
+
+            cat.name = "Frank";
+            console.log(cat);
+
+            cat.color = "black";
+            console.log(cat);
+
+            cat["name"] = "Felix";
+            console.log(cat);
+
+            cat.meow();
+
+            console.log(console);
+            console.table(cat);
+
+            const car = {
+                make: "Honda",
+                mpg: 30,
+                engine: {
+                    cylinders: 6,
+                    start(){
+                        console.log("Started");
+                    }
+                }
+            };
+
+            console.log(car.engine.cylinders);
+
+
+
+
+        </script>
+    </head>
+
+    <body>
+        
+    </body>
+
+</html>

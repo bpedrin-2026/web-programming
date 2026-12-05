@@ -23,42 +23,42 @@
             What makes up an object (what does an object consist of)?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            Properties and methods.
         </div>
         <h4>Question 2</h4>
         <p class="question">
             What are two different types of notations that you can use when working with the properites of objects? For example, there are two types of syntax that you could use if you wanted to update a property of an object.
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            Dot notation, and bracket notation. 
         </div>
         <h4>Question 3</h4>
         <p class="question">
             Why are objects an important data type in JavaScript?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            Because they allow us to "grab ahold of them" and manipulate them how we need to, and they let us create one element (object) that contains multiple properties that we can latter reference, manipulate and use.
         </div>
         <h4>Question 4</h4>
         <p class="question">
             When creating an object, what character is used to separate property names from their values?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            The colon. (:)
         </div>
         <h4>Question 5</h4>
         <p class="question">
             When creating an object, what character is used to separate the property/value pairs in an object?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            The comma. (,)
         </div>
         <h4>Question 6</h4>
         <p class="question">
             What operator is used to access a property of an object?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            The dot/period. (.)
         </div>
 
         <h1>Coding Problems</h1>
@@ -74,7 +74,11 @@
         // The function should have a parameter named minutes
         // The function should return the number of hours based on the parameter
         // After you declare the function, invoke it like so: console.log(convertMinutesToHours(90));
+            function convertMinutesToHours(minutes){
+                return minutes / 60;
+            }
 
+            console.log(convertMinutesToHours(90));
 
 
         // Another Review Problem
@@ -84,8 +88,17 @@
         // If the user enters 'spagetti', then log "We have spagetti!"
         // If the user enters anything other than 'pizza' or 'spagetti', then log "We don't have that!"
 
+            const favFood = prompt("What is your favorite food?");
 
-
+            if(favFood == "pizza"){
+                console.log("We have pizza!")
+            }else if(favFood == "spagetti"){
+                console.log("We have spagetti!")
+            }else{
+                console.log("We don't have that!")
+            }
+            
+            
 
         
         // Problem 1:
@@ -93,14 +106,18 @@
         // The object should have two properties named 'title' and 'author'.
         // Set the title property to 'The Sun Also Rises' and the author property to 'Ernest Hemmingway'.
         
+        const myBook = {
+            title: "The Sun Also Rises",
+            author: "Ernest Hemmingway"
+        };
 
 
 
         // Now log myBook.
-
+        console.log(myBook);
 
         // Now log just the 'title' property of myBook.
-
+        console.log(myBook.title);
 
 
         
@@ -108,6 +125,7 @@
         // Declare a variable called 'student' and assign it an empty object.
         // Hint: 
         //     const student = {};
+        const student = {};
 
         // Then use DOT NOTATION to add properties to it.
         // Hint: 
@@ -120,13 +138,15 @@
         // lastName        Smith           string
         // age             22              number
         // undergrad       true            boolean
-        
-
+        student.firstName = "Bob";
+        student.lastName = "Smith";
+        student.age = 22;
+        student.undergrad = true;
 
 
         // now log the student variable
         // Hint: console.log(student);
-
+        console.log(student);
 
 
 
@@ -135,19 +155,23 @@
         // Hint: const car = {};
         // Then use BRACKET NOTATION to add the following properties to it:
 
+        const car = {};
+
         // name            value          data type of value
         // --------------------------------------------------
         // make            Pontiac         string
         // model           Torrent         string
         // year            2006            number
         // used            true            boolean
-        
+        car["make"] = "Pontiac";
+        car["model"] = "Torrent";
+        car["year"] = 2006;
+        car["used"] = true;
 
 
         // now log the car variable
         // Hint: console.log(car);
-
-
+        console.log(car);
         
         // Problem 4
         // Think of 3 real-world objects that you might want to keep track of in a JavaScript program. 
@@ -156,8 +180,29 @@
         // For example:
         //     const sandwich = {bread:"wheat", meat:"roast turkey", size:"large"};
 
-        // Log each object after you create it.
+        const longIsland = {
+            ingredient1: "Rum",
+            ingredient2: "Tequila",
+            ingredient3: "Gin",
+            ingredient4: "Triple Sec",
+            ingredient5: "Vodka"
+        };
         
+        const printer = {
+            brand: "Epson",
+            color: true,
+            cost: "$89"
+        };
+
+        const server = {
+            memory: "96GB",
+            gpu: true,
+            internalMemory: "6TB"
+        };
+        // Log each object after you create it.
+        console.log(longIsland);
+        console.log(printer);
+        console.log(server);
 
 
 
@@ -172,11 +217,18 @@
         // brand           Dell                        string
         // hardDrive    {size: "100G", type:"sata"}    object
         
+        const computer = {
+            brand: "dell",
+            hardDrive: {
+                size: "100G",
+                type: "sata"
+            }
+        };
 
 
         // now log the computer variable
         // Hint: console.log(computer);
-
+        console.log(computer);
 
 
         </script>

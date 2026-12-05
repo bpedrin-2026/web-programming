@@ -24,21 +24,21 @@
 	    How is a method different from a regular function in JavaScript?
 	</p>
 	<div class="answer">
-	    Replace this text with the solution to the above question/problem.
+	    Methods are part of an object, and they do not stand alone. They are called as a property of an object.
 	</div>
 	<h4>Question 2</h4>
 	<p class="question">
 	    Why would we want to add methods to an object?
 	</p>
 	<div class="answer">
-	    Replace this text with the solution to the above question/problem.
+	    To create actions that simulate real world actions of the object.
 	</div>
 	<h4>Question 3</h4>
 	<p class="question">
 	    How can we access the property of an object from inside the body of a method of that object?
 	</p>
 	<div class="answer">
-	    Replace this text with the solution to the above question/problem.
+	    By using "this."
 	</div>
 
 	<h1>Coding Problems</h1>
@@ -68,8 +68,22 @@
 	The body of the print method can simply log the values of each property in the object.
 	Finally, invoke the print() method.
 	*/
+    const letter = {
+        toName: "Betty Johnson",
+        toAddress: "1224 Main Street",
+        fromName: "Charles Jones",
+        fromAddress: "212 N. Park Ave.",
+        message: "Hello Betty, Please call me when you can, Chuck.",
+        print(){
+            console.log("To: " + this.toName);
+            console.log("Address: " + this.toAddress);
+            console.log("From: " + this.fromName);
+            console.log("Address: " + this.fromAddress);
+            console.log("Message: " + this.message);
+        }
+    };
 
-
+    letter.print();
 
 
 	/*
@@ -83,7 +97,16 @@
 	Now invoke the deposit() method a few times (and pass in a value for the amount to deposit each time you invoke the method).
 	Finally, console log the 'balance' property
 	*/
+    const bankAccount = {
+        balance: 0,
+        deposit(amount){
+            return this.balance = this.balance + amount;
+        }
+    };
 
+    console.log(bankAccount.deposit(25));
+    console.log(bankAccount.deposit(50));
+    console.log(bankAccount.deposit(125));
 
 
 
@@ -94,6 +117,18 @@
 	Add at least one method, the method can simply log a simple message to the console that would describe what the method would do in a real program.
 	Make sure to invoke the method after you create the object.
 	*/
+
+    const knife = {
+        type: "Ginzu",
+        length: "12in",
+        cut(stringValue){
+            let cutSpace = stringValue.replace(/\s/g, "");          //used AI to get this line for my effect
+            console.log(cutSpace);
+        }
+    };
+
+    knife.cut("What the heck is going on here?");
+
 
 	</script>
 </main>

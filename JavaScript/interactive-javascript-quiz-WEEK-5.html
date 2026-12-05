@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Embedded Code Editor</title>
+    <style type="text/css" media="screen">
+        html{
+            margin-bottom:40px;
+        }
+        
+        body{
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            height: 100vh;
+        }
+
+        #container {
+            width: 800px;
+            height: 500px;
+            margin: 20px auto;
+        }
+        #editor { 
+            /* position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0; */
+            position: relative;
+            width:700px;
+            height:400px;
+            border: 1px solid #ccc;
+        }
+
+        #control-bar {
+            margin-top: 10px;
+        }
+
+        #results {
+            margin-top: 20px;
+            width: 700px;
+            display: none;
+        }
+
+        p{
+            color: blue;
+            font-weight: bold;
+        }
+
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border: 1px solid #ccc;
+            white-space: pre-wrap; /* Allow line breaks */
+            word-wrap: break-word; /* Break long words */
+        }
+
+        span#copy{
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        #console-panel {
+            margin-top: 15px;
+            width: 700px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            background-color: #1e1e1e;
+            color: #ddd;
+        }
+        #console-header {
+            padding: 6px 10px;
+            background-color: #2d2d2d;
+            border-bottom: 1px solid #444;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #aaa;
+        }
+        #console-output {
+            margin: 0;
+            padding: 10px;
+            min-height: 80px;
+            max-height: 240px;
+            overflow: auto;
+            background-color: #1e1e1e;
+            border: none;
+            font-family: Menlo, Consolas, "Courier New", monospace;
+            font-size: 13px;
+            color: #ddd;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        #console-output div {
+            padding: 2px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        #console-output div:last-child { border-bottom: none; }
+        #console-output .log-error { color: #ff6b6b; }
+        #console-output .log-warn  { color: #ffd166; }
+        #console-output .log-info  { color: #80d8ff; }
+        #console-output .log-log   { color: #ddd; }
+
+        #btnRun { margin-left: 6px; }
+    </style>
+</head>
+<body>
+<div id="container">
+  <h1>Interactive JavaScript Quiz</h1>
+  <div id="editor">
+
+/*
+Problem 1 - A function that applies a tip to a restaurant bill
+
+Write a function named addTip.
+
+The function should have two parameters: billAmount and tipPercent
+
+In the body of the function apply, the tipPercent to the billAmount
+and return the total.
+*/
+
+// Replace this line with your solution to problem 1
+
+
+
+
+/*
+Problem 2 - Gathering user input and invoking the function
+
+Prompt the user to enter the bill amount and store the return value in a variable.
+
+Prompt the user to enter the tip percent that they want to apply to the bill amount 
+and store the return value in a variable.
+
+Invoke the addTip function and use the alert() function to display the return value.
+
+*/
+
+// Replace this line with your solution to problem 2
+
+
+
+  </div>
+  <div id="control-bar">
+    <div>
+        <label>Select Theme:</label>
+        <select id="theme">
+            <option value="ace/theme/monokai">Monokai</option>
+            <option value="ace/theme/github">GitHub</option>
+            <option value="ace/theme/twilight">Twilight</option>
+            <option value="ace/theme/solarized_light">Solarized Light</option>
+            <option value="ace/theme/solarized_dark">Solarized Dark</option>
+        </select>
+    </div>
+    <button id="btnSubmit">Submit</button>
+    <button id="btnRun">Run</button>
+  </div>
+  <div id="console-panel">
+    <div id="console-header">Console</div>
+    <pre id="console-output"></pre>
+  </div>
+  <div id="results">
+    <p>
+        Copy everything in the gray box below and paste it into an AI prompt to
+        see how well you did (<span id="copy">or click here to copy everything to your clipboard</span>).
+    </p>
+    <pre id="prompt"></pre>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
+<script>
+    var editor = ace.edit("editor");
+    editor.setTheme("ace/theme/monokai");
+    editor.session.setMode("ace/mode/javascript");
+    
+    document.getElementById('theme').addEventListener('change', function(){
+        editor.setTheme(this.value);
+    });
+
+    document.getElementById('btnSubmit').addEventListener('click', function(){
+
+        if(!confirm("Are you sure you want to submit your code for evaluation?")){
+            return;
+        }
+
+        var code = editor.getValue();
+
+        const prompt = `
+Below is a JavaScript coding exercise along with a user's solution. Please evaluate the solution for correctness and completeness:
+`
+        document.getElementById('results').style.display = 'block';
+        document.getElementById('results').querySelector('pre').textContent = prompt + code;
+    }); 
+
+    document.getElementById('copy').addEventListener('click', function(){
+        var promptText = document.getElementById('prompt').textContent;
+        navigator.clipboard.writeText(promptText).then(function() {
+            alert('Prompt copied to clipboard!');
+        }, function(err) {
+            alert('Could not copy text: ', err);
+        });
+    });
+
+    // Detect cheating!
+    // 1. Catches tab switching and minimizing
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            console.log("Tab hidden or minimized");
+        }
+    });
+
+    // Detect cheating!
+    // 2. Catches clicking another window, second monitor, or DevTools
+    window.addEventListener("blur", () => {
+        console.log("Window lost focus");
+    });
+
+    var BOOTSTRAP_HTML = [
+        '<!DOCTYPE html><html><head></head><body><script>',
+        '(function(){',
+        '  var parent = window.parent;',
+        '  function send(msg){ try { parent.postMessage(msg, "*"); } catch(e){} }',
+        '  function serialize(v){',
+        '    if (v === undefined) return "undefined";',
+        '    if (v === null) return "null";',
+        '    if (typeof v === "string") return v;',
+        '    if (typeof v === "function") return v.toString();',
+        '    if (v instanceof Error) return (v.stack || (v.name + ": " + v.message));',
+        '    try { return JSON.stringify(v); } catch(e){ return String(v); }',
+        '  }',
+        '  ["log","info","warn","error"].forEach(function(level){',
+        '    var orig = console[level] ? console[level].bind(console) : function(){};',
+        '    console[level] = function(){',
+        '      var args = Array.prototype.slice.call(arguments);',
+        '      send({ type: level, args: args.map(serialize) });',
+        '      orig.apply(console, arguments);',
+        '    };',
+        '  });',
+        '  window.onerror = function(message, source, lineno, colno, error){',
+        '    var text = (error && error.stack) ? error.stack : (message + " (line " + lineno + ")");',
+        '    send({ type: "error", args: [text] });',
+        '    return true;',
+        '  };',
+        '  window.addEventListener("unhandledrejection", function(e){',
+        '    var r = e.reason;',
+        '    send({ type: "error", args: ["Unhandled rejection: " + ((r && r.stack) ? r.stack : String(r))] });',
+        '  });',
+        '  window.addEventListener("message", function(e){',
+        '    if (!e.data || e.data.type !== "run") return;',
+        '    try { (new Function(e.data.code))(); }',
+        '    catch (err) {',
+        '      var text = (err && err.stack) ? err.stack : String(err);',
+        '      send({ type: "error", args: [text] });',
+        '    }',
+        '  });',
+        '  send({ type: "ready" });',
+        '})();',
+        '<\/script></body></html>'
+    ].join('\n');
+
+    var currentRunner = null;
+
+    function appendOutput(level, args) {
+        var output = document.getElementById('console-output');
+        var line = document.createElement('div');
+        line.className = 'log-' + (['log','info','warn','error'].indexOf(level) >= 0 ? level : 'log');
+        line.textContent = (args || []).join(' ');
+        output.appendChild(line);
+        output.scrollTop = output.scrollHeight;
+    }
+
+    window.addEventListener('message', function(e) {
+        if (!currentRunner || e.source !== currentRunner.contentWindow) return;
+        if (!e.data) return;
+        if (e.data.type === 'ready') {
+            currentRunner.contentWindow.postMessage({ type: 'run', code: currentRunner._code }, '*');
+        } else {
+            appendOutput(e.data.type, e.data.args || []);
+        }
+    });
+
+    function runUserCode(code) {
+        document.getElementById('console-output').textContent = '';
+        var existing = document.getElementById('runner-frame');
+        if (existing) existing.remove();
+
+        var iframe = document.createElement('iframe');
+        iframe.id = 'runner-frame';
+        iframe.hidden = true;
+        iframe.setAttribute('sandbox', 'allow-scripts allow-modals');
+        iframe._code = code;
+        currentRunner = iframe;
+        iframe.srcdoc = BOOTSTRAP_HTML;
+        document.body.appendChild(iframe);
+    }
+
+    document.getElementById('btnRun').addEventListener('click', function() {
+        runUserCode(editor.getValue());
+    });
+</script>
+</body>
+</html>
