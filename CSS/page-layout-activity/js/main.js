@@ -1,7 +1,7 @@
 window.addEventListener("load", function(){
 	
 	const menuButton = document.getElementById("menu-button");
-	const navBar = document.getElementById("nav-bar");
+	const navBar = document.getElementById("main-nav");
 	
 	menuButton.addEventListener("click", function(){
 		if(navBar.classList.contains("open")){

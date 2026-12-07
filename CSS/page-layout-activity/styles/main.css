@@ -1,13 +1,106 @@
-/* Most of our CSS code will go here*/
+*{
+    box-sizing: border-box;
+}
 
+body{
+    font-family: 'Times New Roman';
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
 
+header{
+    background-color: goldenrod;
+    color: black;
+    padding: 20px;
+}
 
+nav{
+    background-color: moccasin;
+    color: black;
+}
 
+#content{
+    display: flex;
+    flex: auto;
+}
+
+main{
+    width: 70%;
+    padding: 20px;
+}
+
+aside{
+    background-color: olive;
+    width: 30%;
+    padding: 20px;
+}
+
+footer{
+    background-color: goldenrod;
+    color: black;
+    padding: 20px;
+}
+
+nav ul{
+    display: flex;
+    justify-content: space-around;
+}
+
+nav li{
+    padding: 10px;
+}
+
+nav a{
+    text-decoration: none;
+}
+
+nav a:hover{
+    text-decoration: underline;
+    color: skyblue;
+}
+
+#menu-button{
+    display: none;
+}
 
 
 
 @media all and (max-width : 800px) {
 	
-	/*Some of our CSS code will go here*/
+    #content{
+        display: block;
+    }
+    main, aside{
+        width: 100%;
+    }
+    
+    #menu-button{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        /* background-color: rgb(34, 178, 46); */
+        height: 44px;
+        width: 44px;
+        font-weight: bolder;
+        cursor: pointer;
+    }
+
+    nav{
+        display: none;
+    }
+    
+    nav.open{
+        display: block;
+    }
+
+    nav ul{
+        display: block;
+    }
 
 }
+
+

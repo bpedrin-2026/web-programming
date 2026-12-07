@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>DOM Objects</title>
+    </head>
+
+    <body>
+        <h1 id="heading">DOM Objects</h1>
+        <img id="dogImage" src="../images/angry-dog.jpg" alt="Angry Dog">
+    </body>
+
+</html>
+
+<script>
+
+    console.dir(document);
+    const h1 = document.getElementById("heading");
+    console.dir(h1.style);
+    h1.style.color = "red";
+    h1.style.backgroundColor = "black";
+    h1.innerHTML = "<u>New DOM Object</u>";
+    h1.innerHTML += "<u> Today</>";
+
+    const dog = document.getElementById("dogImage");
+    console.log(dog.alt);
+    dog.src = "../images/happy-dog.jpg";
+    dog.alt = "Happy Dog";
+    console.log(dog.alt);
+
+
+</script>
