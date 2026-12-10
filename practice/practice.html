@@ -21,6 +21,18 @@
     // Show the correct message in an alert.
     // BONUS: If the user enters something that isn't a number, alert "Please enter a valid age."
 
+    let userAge = parseInt(prompt("What is your age?"));
+    if(userAge >= 65){
+        alert("Your ticket is $8");
+    }else if(userAge >= 13){
+        alert("Your ticket is $12");
+    }else if(userAge >= 5){
+        alert("Your ticket is $6")
+    }else if(userAge < 5){
+        alert("Your ticket is free!")
+    }else{
+        alert("You entered invalid data")
+    }
 
 
 
