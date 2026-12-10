@@ -23,28 +23,28 @@
             What is the term for items that are stored in an array?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            Elements
         </div>
         <h4>Question 2</h4>
         <p class="question">
             The position number of an item in an array is called what?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            It's index.
         </div>
         <h4>Question 3</h4>
         <p class="question">
             What is the index of the first value/element in an array?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            0 (Zero)
         </div>
         <h4>Question 4</h4>
         <p class="question">
             True or False - The length of an array is always one greater than it's highest index.
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            True
         </div>
 
 
@@ -62,20 +62,29 @@
         console.log("Problem 1");
         // Create an array that holds the names of 4 movies that you like
         // Assign the array to a variable called 'movies'.
-
+        
+        const movies = ["Holy Man", "King Arthur: Legend of the Sword", "August Rush", "Love, Simon"];
 
         // Log the value of the first element in the array
         // Log the array
         // Log the length of the array
+        
+        console.log(movies[0]);
+        console.log(movies);
+        console.log(movies.length);
 
 
         // Use bracket notation to add an element to the end of the array, 
         // the element's value should be 'Star Wars'
         // Do not use an index number to do this, instead use the length property of the array
         // (in class we should have talked about a way to add an element to an array by using the 'length' property of the array)
-
+        
+        movies[movies.length] = "Star Wars";
 
         // Log the array (again)
+        
+        console.log(movies);
+
 
 
         console.log("Problem 2");
@@ -90,10 +99,19 @@
         small     thin        pepperoni
         medium    thin        mushrooms
         */
-
+        
+        const pizzas = [
+            {size: "large", crust: "thick", toppings: "sausage"},
+            {size: "small", crust: "thin", toppings: "pepperoni"},
+            {size: "medium", crust: "thin", toppings: "mushrooms"}
+        ];
 
         // Now retrieve the large pizza from the array, and assign it to a variable named 'firstPizza'. 
         // Then use dot notation to change the 'topping' property of firstPizza to a value of 'onions'.
+        
+        let firstPizza = pizzas[0];
+        firstPizza.toppings = "onions";
+        
 
 
         // SIDE NOTE: Here's another way that you could change a property of one of the pizza objects:
@@ -103,7 +121,7 @@
         // You wouldn't need to create the 'firstPizza' variable with this approach
 
         // Finally, log the 'pizzas' variable.
-
+        console.log(firstPizza);
        
         
         </script>

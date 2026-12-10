@@ -27,35 +27,36 @@
 	        What is the difference between a while loop and a for loop?
 	    </p>
 	    <div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        While loops don't usually have a known limit. Often, we are waiting for a user to meet a certain requirement.<br>
+            For loops usually have a known number of iterations, and are usually controlled by the programmer
 	    </div>
 	    <h4>Question 2</h4>
 	    <p class="question">
 	        What is an <b>iteration</b>?
 	    </p>
 	    <div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        An iteration is an occurence of a loop; one time through.
 	    </div>
 	    <h4>Question 3</h4>
 	    <p class="question">
 	        What is the meaning of the <b>current element</b> in a loop?
 	    </p>
 	    <div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        The item that is currently being logged/captured in the variable.
 	    </div>
 	    <h4>Question 4</h4>
 	    <p class="question">
 	        What is a 'counter variable'?
 	    </p>
 	    <div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        This is a variable inside of a loop structure that holds the count of iterations.
 	    </div>
 	    <h4>Question 5</h4>
 	    <p class="question">
 	        What does the <b>break;</b> statement do when used inside a loop?
 	    </p>
 	    <div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        Exits (break out of) the loop to the next line of code.
 	    </div>
 		
 		<h4>Question 6</h4>
@@ -70,7 +71,17 @@
 		}
 		</code></pre>
 		<div class="answer">
-	        Replace this text with the solution to the above question/problem.
+            <ol>
+	            <li>Creates a variable that "grabs hold of" all H4 tags in the document object.</li>
+                <li>Creates a loop that
+                    <ul>
+                        <li>sets the initial counter variable to "x" with a value of 0</li>
+                        <li>evaluates whether "x" is less than the number of total h3 tags in the document</li>
+                        <li>console logs the current element's inner HTML content</li>
+                        <li>increases the value of the "x" variable by 1 and re-runs the loop</li>
+                    </ul>
+                </li>
+            </ol>
 	    </div>
 
 		<h1>Coding Problems</h1>
@@ -92,10 +103,11 @@
     	Inside the body of the loop, simply log x.
     	(the console should log 1,2,3,4, and 5 when you run this code).
     	*/
-
+        
+        for(let x = 1; x < 6; x++){
+            console.log(x);
+        }
   	
-
-
    	
 
     	console.log("Problem 2");
@@ -109,8 +121,11 @@
     	After the loop, log the 'total' variable.
     	*/
     	const numbers = [2,4,2,6,5,8,2];
-    	
-
+    	let total = 0;
+        for (x = 0; x < numbers.length; x ++){
+            total += numbers[x];
+            console.log(total);
+        }
 
 
     	console.log("Problem 3")
@@ -123,10 +138,16 @@
 		If so, then increment the numberOfTwos variable.
 		After the loop, console log the numberOfTwos variable
     	*/
+        let numberOfTwos = 0;
+        for(let x = 0; x < numbers.length; x ++){
+            if(numbers[x] == 2){
+                numberOfTwos++
+            }
+        }
+        console.log(numberOfTwos);
 
 
     	console.log("Problem 4");
-
 		// This statement generates a random number from 1 - 10 and stores it in the randomNumber variable:
 		const randomNumber = Math.floor(Math.random() * 10) + 1;
 			
@@ -135,10 +156,14 @@
     	//4. Inside the body of the loop, use the prompt() function to ask the user to 'Guess the random number' and assign the return value to the numberEntered variable. 
     	//5. After the loop, alert this message: "You guessed the number!"
 		// NOTE: there are lots of ways we could tweak this code, for example we could give the user 3 guesses (we can discuss this in class)
-
-
+        
+        let numberEntered;
+        while(randomNumber != numberEntered){
+            numberEntered = prompt("Guess the random number (1-10):")
+        }
+        alert("You got it!!");
 		
-    	
+
     	</script>
     </main>
     <footer>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Arrays</title>
+        <script>
+            
+            const scores = [65, 70, 75];
+            console.log(scores);
+            console.log(scores[0]);
+            scores[0] = 60;
+            console.log(scores);
+            scores[3] = 100;
+            console.log(scores);
+
+            scores.push(80);
+            console.log(scores);
+            // scores.splice(3, 1);
+            // console.log(scores);
+
+            const people = [
+                {name: "Bob", age: 10},
+                {name: "Benjamin", age: 15}
+            ];
+
+            console.log(people[1]);
+            console.log(people[1].age);
+
+            const p2 = people[1];
+            p2.name = "Fred";
+            console.log(people);
+            
+
+
+        </script>
+    </head>
+
+    <body>
+        
+    </body>
+</html>

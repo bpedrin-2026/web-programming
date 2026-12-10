@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Loops</title>
+        <script>
+
+            // let input = prompt("Enter a number between 1 and 10")
+            // while(input != 7){
+            //     input = prompt("Guess again:");
+            // }
+            // alert("Good guess");
+
+            const scores = [7, 8, 9];
+
+            // for(let x = 1; x < 3; x++){
+            //     console.log(x);
+            // }
+
+            // for(let x = 5; x < 100; x+=5){
+            //     console.log(x);
+            // }
+
+            for(let x = 0; x < scores.length; x++){
+                console.log(scores[x]);
+            }
+
+            let total = 0;
+            for(let x = 0; x < scores.length; x++){
+                total += scores[x];
+            }
+            console.log(total);
+            const avg = total / scores.length;
+            console.log(avg);
+
+            const people = [
+                {name: "Benjamin", age: 10},
+                {name: "Donald", age: 15},
+                {name: "John", age: 23}
+            ];
+
+            let totalAge = 0;
+            for(let x = 0; x < people.length; x++){
+                totalAge += parseInt(people[x].age);
+            }
+            console.log(totalAge);
+
+            totalAge2 = 0;
+            for(let x = 0; x < people.length; x++){
+                if(people[x].age > 12){
+                    totalAge2 ++;
+                }
+            }
+            console.log(totalAge2);
+            
+            for(let x = 0; x < people.length; x++){
+                const p = people[x];
+                p.salery = 50;
+            }
+            console.log(people);
+
+
+
+        </script>
+
+    </head>
+
+    <body>
+        
+    </body>
+</html>

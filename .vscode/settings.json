@@ -8,5 +8,11 @@
   "files.exclude": {
     "**/.github": true
 },
-"liveServer.settings.port": 5501
+"liveServer.settings.port": 5501,
+"workbench.colorCustomizations": {
+    "[Default High Contrast]": {}
+},
+"workbench.colorTheme": "Monokai Dimmed",
+"workbench.iconTheme": "vscode-modern-icons",
+"workbench.preferredDarkColorTheme": "Abyss"
 }
