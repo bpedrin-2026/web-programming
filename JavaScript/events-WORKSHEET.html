@@ -76,7 +76,7 @@
         What is an 'anonymous' function?
     </p>
     <div class="answer">
-        Replace this text with the solution to the above question/problem.
+        This is a function without a name that resides inside an event handler
     </div>
     <h4>Question 4</h4>
     <p class="question">
@@ -105,29 +105,33 @@
 		//STEP 1
 		// First use document.getElementById() to get a handle on the element with an id of 'orangeDiv'
 		// Then use document.getElementById() to get a handle on the element with an id of 'greenDiv'
-
-
-
+        const orange = document.getElementById("orangeDiv");
+        const green = document.getElementById("greenDiv");
+        
 
 		//STEP 2
 		// Use the addEventListener() to add an event handler function for when the mouse hovers over orangeDiv
 		// (the event is called 'mouseover')
 		// In the body of the event handler function, change orangeDiv's innerHTML to say 'Hovering'
-
-
+        orange.addEventListener("mouseover", function(){
+            orange.innerHTML = "Hovering";
+        });
 
 
 		//STEP 3
 		// Use addEventListener() to add an event handler function for the 'mouseout' event on orangeDiv.
 		// In the body of the event handler function, change orangeDiv's innerHTML to say 'Not Hovering'
-
-
+        orange.addEventListener("mouseout", function(){
+            orange.innerHTML = "Not Hovering";
+        });
 
 
 		//STEP 4 
 		// Add an event handler for when greenDiv gets clicked.
 		// Make an alert box appear that says "You clicked me!"
-
+        green.addEventListener("click", function(){
+            alert("You clicked Me!");
+        });
 
 
 		//STEP 5
@@ -138,7 +142,12 @@
 		// Inside the body of the loop, attach an event handler function to the current element.
 		// The event handler should 'listen' for click events.
 		// The code in the body of the event handler function should be this: alert("You clicked on a DIV tag!");
-
+        const allDivs = document.getElementsByTagName("div");
+        for(let x = 0; x < allDivs.length; x++){
+            allDivs[x].addEventListener("click", function(){
+                alert("You clicked on a DIV tag!");
+            });
+        }
 
 
 	});// This is the end of the window 'load' event handler function, it should be the last line of code before the closing script tag.
