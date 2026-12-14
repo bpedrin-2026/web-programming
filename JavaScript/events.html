@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Events</title>
+        <script>
+            window.addEventListener("load", ()=>{
+                const btn1 = document.getElementById("btn1");
+                // console.log(typeof btn1);
+                // btn1.onclick = ()=>{
+                //     alert("Clicked");
+                // };
+
+                // btn1.onmouseout = ()=>{
+                //     console.log("Mouse Out");
+                // };
+
+                btn1.addEventListener("click", ()=>{
+                    alert("Clicked It");
+                });
+
+                window.addEventListener("mousemove", (evt)=>{
+                    // console.log(evt);
+                    console.log(evt.pageX, evt.pageY);
+                });
+
+            });
+            
+
+        </script>
+    </head>
+
+    <body>
+        <input id="btn1" type="button" value="Click Me">
+    </body>
+</html>
+
