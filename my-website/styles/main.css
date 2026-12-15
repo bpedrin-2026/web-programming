@@ -6,39 +6,6 @@
     display: none;
 }
 
-@media all and (max-width: 800px){
-    header{
-        height: 44px;
-    }
-    #content{
-        display: block;
-    }
-    main, aside{
-        width: 100%;
-    }
-    #menu-button{
-        display: block;
-        position:absolute;
-        top: 0;
-        right: 0;
-        height: 44px;
-        text-align: center;
-        line-height: 44px;
-        color: midnightblue;
-        cursor: pointer;
-    }
-    nav{
-        height: auto;
-        display: none;
-    }
-    nav li{
-        display: block;
-    }
-    nav.open{
-        display: block;
-    }
-}
-
 body {
     font-family: 'Times New Roman';
     height: 100vh;
@@ -88,13 +55,22 @@ main {
     width: 70%;
     box-sizing: border-box;
     padding: 10px;
+    text-align: justify;
 }
 
 aside {
     width: 30%;
     box-sizing: border-box;
-    padding: 10px;
-    background-color: whitesmoke;
+    padding: 10px 30px;
+    background-color: rgb(235, 235, 201);
+}
+
+aside h1{
+    text-align: center;
+}
+
+aside li{
+    font-size: 1.1em;
 }
 
 footer {
@@ -113,3 +89,42 @@ p {
     margin-bottom: 12px;
 }
 
+#main-nav{
+    border-top: 1px solid darkkhaki;
+    border-bottom: 1px solid darkkhaki;
+}
+
+@media all and (max-width: 800px){
+    header{
+        height: 44px;
+    }
+    #content{
+        display: block;
+    }
+
+    main, aside{
+        width: 100%;
+    }
+
+    #menu-button{
+        display: block;
+        position:absolute;
+        top: 0;
+        right: 0;
+        height: 44px;
+        text-align: center;
+        line-height: 44px;
+        color: midnightblue;
+        cursor: pointer;
+    }
+    nav{
+        height: auto;
+        display: none;
+    }
+    nav li{
+        display: block;
+    }
+    nav.open{
+        display: block;
+    }
+}
