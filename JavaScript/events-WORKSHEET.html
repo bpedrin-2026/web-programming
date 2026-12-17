@@ -101,8 +101,6 @@
    	// we should have for it before we run our JS code.
     window.addEventListener("load", function(){
 
-
-
 		//STEP 1
 		// First use document.getElementById() to get a handle on the element with an id of 'orangeDiv'
 		// Then use document.getElementById() to get a handle on the element with an id of 'greenDiv'
@@ -110,7 +108,6 @@
         const orange = document.getElementById("orangeDiv");
         const green = document.getElementById("greenDiv");
         
-
 		//STEP 2
 		// Use the addEventListener() to add an event handler function for when the mouse hovers over orangeDiv
 		// (the event is called 'mouseover')
@@ -120,7 +117,6 @@
             orange.innerHTML = "Hovering";
         });
 
-
 		//STEP 3
 		// Use addEventListener() to add an event handler function for the 'mouseout' event on orangeDiv.
 		// In the body of the event handler function, change orangeDiv's innerHTML to say 'Not Hovering'
@@ -129,7 +125,6 @@
             orange.innerHTML = "Not Hovering";
         });
 
-
 		//STEP 4 
 		// Add an event handler for when greenDiv gets clicked.
 		// Make an alert box appear that says "You clicked me!"
@@ -137,7 +132,6 @@
         green.addEventListener("click", function(){
             alert("You clicked Me!");
         });
-
 
 		//STEP 5
 		// Get all the 'div' tags on the page (by using document.getElementsByTagName())
@@ -155,11 +149,10 @@
             });
         }
 
-
 	});// This is the end of the window 'load' event handler function, it should be the last line of code before the closing script tag.
 
     </script>
-     <footer>
+    <footer>
          &copy; 2026 Niall Kader
     </footer>
 	</body>
