@@ -96,6 +96,39 @@ p {
     border-bottom: 1px solid darkkhaki;
 }
 
+/* This is the Photo Gallery CSS */
+input[type=button]{
+      border:2px solid gray;
+      background-color: #333333;
+      border-radius: 4px;
+      padding:10px;
+      color:gray;
+      font-weight: bold;
+    }
+
+    #image-gallery{
+      width:300px;
+      height: 500px;
+    }
+
+    #image-gallery #mainImg{
+      width:100%;
+      border: 2px solid #333333;
+    }
+
+    #caption{
+        font-size: 1.2em;
+        text-align: center;
+    }
+
+    #aboutImg{
+        text-align: justify;
+        font-size: 1.4em;
+    }
+
+    /* This ends the Photo Gallery CSS */
+
+
 @media all and (max-width: 800px){
 
 
